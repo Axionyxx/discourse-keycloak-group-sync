@@ -16,7 +16,7 @@ plugins:
     secret: true
     client: false
   keycloak_group_sync_idp_alias:
-    default: "Ss14-auth"
+    default: "ss14-auth"
     client: false
   keycloak_group_sync_provider_name:
     default: "oidc"
