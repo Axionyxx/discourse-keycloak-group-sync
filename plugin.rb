@@ -16,4 +16,5 @@ end
 after_initialize do
   require_relative "lib/keycloak_group_sync/client"
   require_relative "lib/keycloak_group_sync/syncer"
+  require_relative "lib/keycloak_group_sync/scheduled_job"
 end
