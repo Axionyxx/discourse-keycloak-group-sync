@@ -1,0 +1,11 @@
+en:
+  site_settings:
+    keycloak_group_sync_enabled: "Enable syncing Keycloak groups into Discourse groups every 15 minutes."
+    keycloak_group_sync_base_url: "Keycloak base URL, no trailing slash."
+    keycloak_group_sync_realm: "Keycloak realm name."
+    keycloak_group_sync_client_id: "Client ID of a Keycloak client with a service account."
+    keycloak_group_sync_client_secret: "Client secret of that client."
+    keycloak_group_sync_idp_alias: "Alias of the game identity provider in Keycloak."
+    keycloak_group_sync_provider_name: "Discourse associated-account provider name for the game login."
+    keycloak_group_sync_mappings: "Mappings (keycloak-group-name:discourse_group_name)"
+    keycloak_group_sync_allow_empty: "Allow a sync to remove every member of a mapped Discourse group. (You probably don't want this...)"

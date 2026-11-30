@@ -1,0 +1,30 @@
+plugins:
+  keycloak_group_sync_enabled:
+    default: false
+    client: false
+  keycloak_group_sync_base_url:
+    default: ""
+    client: false
+  keycloak_group_sync_realm:
+    default: ""
+    client: false
+  keycloak_group_sync_client_id:
+    default: ""
+    client: false
+  keycloak_group_sync_client_secret:
+    default: ""
+    secret: true
+    client: false
+  keycloak_group_sync_idp_alias:
+    default: "Ss14-auth"
+    client: false
+  keycloak_group_sync_provider_name:
+    default: "oidc"
+    client: false
+  keycloak_group_sync_mappings:
+    default: ""
+    type: list
+    client: false
+  keycloak_group_sync_allow_empty:
+    default: false
+    client: false
