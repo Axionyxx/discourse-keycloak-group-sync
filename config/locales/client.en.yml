@@ -1,0 +1,8 @@
+en:
+  admin_js:
+    admin:
+      logs:
+        staff_actions:
+          actions:
+            keycloak_group_sync_add: "Keycloak sync: added user to group"
+            keycloak_group_sync_remove: "Keycloak sync: removed user from group"
