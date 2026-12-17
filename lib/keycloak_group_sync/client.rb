@@ -24,9 +24,9 @@ module ::KeycloakGroupSync
       paged("/admin/realms/#{@realm}/groups", "briefRepresentation" => "false")
     end
 
-    # Members of a group id
+    # Members of a group id. Full representation so the `enabled` flag is always present.
     def group_members(group_id)
-      paged("/admin/realms/#{@realm}/groups/#{group_id}/members", "briefRepresentation" => "true")
+      paged("/admin/realms/#{@realm}/groups/#{group_id}/members", "briefRepresentation" => "false")
     end
 
     # [{"identityProvider"=>"Ss14-auth","userId"=>"...","userName"=>"..."}]

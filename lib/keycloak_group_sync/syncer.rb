@@ -132,6 +132,9 @@ module ::KeycloakGroupSync
         @client
           .group_members(kc_id)
           .filter_map do |user|
+            # Disabled Keycloak accounts are treated as not being members at all.
+            next if user["enabled"] == false
+
             link =
               @client
                 .federated_identities(user["id"])
