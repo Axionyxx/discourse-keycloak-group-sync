@@ -34,7 +34,8 @@ module ::KeycloakGroupSync
           sync_one(discourse_name, kc_names, by_name)
         rescue => e
           # Would be very skill issue if a typo caused a bunch of removals :godo:
-          log "ERROR #{discourse_name}: #{e.class}: #{e.message}; group left untouched", :error
+          where = (e.backtrace || []).reject { |l| l.include?("/gems/") }.first(6).join(" | ")
+          log "ERROR #{discourse_name}: #{e.class}: #{e.message}; group left untouched [#{where}]", :error
         end
       end
     end
