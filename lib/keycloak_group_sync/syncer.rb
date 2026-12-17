@@ -3,6 +3,7 @@
 module ::KeycloakGroupSync
   class Syncer
     LOG = "[keycloak-group-sync]"
+    AUDIT_SUBJECT = "Keycloak group sync"
 
     def self.run
       new.run
@@ -101,11 +102,29 @@ module ::KeycloakGroupSync
       to_add.each do |u|
         log "adding #{u.username} to #{discourse_name}"
         group.add(u)
+        audit(group, u, :add)
       end
       to_remove.each do |u|
         log "removing #{u.username} from #{discourse_name}"
         group.remove(u)
+        audit(group, u, :remove)
       end
+    end
+
+    def audit(group, user, action)
+      group_logger = GroupActionLogger.new(Discourse.system_user, group)
+      if action == :add
+        group_logger.log_add_user_to_group(user, AUDIT_SUBJECT)
+      else
+        group_logger.log_remove_user_from_group(user, AUDIT_SUBJECT)
+      end
+
+      StaffActionLogger.new(Discourse.system_user).log_custom(
+        "keycloak_group_sync_#{action}",
+        { group: group.name, user: user.username, source: AUDIT_SUBJECT },
+      )
+    rescue => e
+      log "audit log failed for #{user.username} in #{group.name}: #{e.class}: #{e.message}", :warn
     end
 
     def member_uids(kc_name, kc_id)
